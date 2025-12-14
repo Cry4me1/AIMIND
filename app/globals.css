@@ -1,26 +1,211 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
+/* FluxOS 深空玻璃拟态主题 - 仅深色模式 */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --radius: 1.5rem;
+  
+  /* FluxOS 深空背景 */
+  --background: #050505;
+  --foreground: #fafafa;
+  
+  /* 卡片 - 玻璃拟态 */
+  --card: rgba(255, 255, 255, 0.03);
+  --card-foreground: #fafafa;
+  
+  /* 弹出层 */
+  --popover: rgba(10, 10, 10, 0.95);
+  --popover-foreground: #fafafa;
+  
+  /* 主色 - 霓虹紫 */
+  --primary: #a855f7;
+  --primary-foreground: #050505;
+  
+  /* 次级色 */
+  --secondary: rgba(255, 255, 255, 0.08);
+  --secondary-foreground: #fafafa;
+  
+  /* 静音色 */
+  --muted: rgba(255, 255, 255, 0.06);
+  --muted-foreground: #a1a1aa;
+  
+  /* 强调色 - 霓虹青 */
+  --accent: #22d3ee;
+  --accent-foreground: #050505;
+  
+  /* 警告色 */
+  --destructive: #ef4444;
+  
+  /* 边框 - 极细高光 */
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.1);
+  --ring: #a855f7;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    color-scheme: dark;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  
+  /* 自定义滚动条 - 深空风格 */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+  
+  /* 选中文字样式 */
+  ::selection {
+    background: rgba(168, 85, 247, 0.3);
+    color: #fafafa;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* FluxOS 玻璃拟态卡片 */
+  .glass-card {
+    @apply bg-white/[0.03] backdrop-blur-xl border border-white/[0.08] rounded-3xl;
+  }
+  
+  .glass-card-hover {
+    @apply glass-card transition-all duration-500 ease-out;
+    @apply hover:bg-white/[0.06] hover:border-white/[0.12] hover:shadow-2xl;
+    @apply hover:shadow-purple-500/5;
+  }
+  
+  /* 霓虹发光效果 */
+  .glow-purple {
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.3),
+                0 0 40px rgba(168, 85, 247, 0.1);
+  }
+  
+  .glow-cyan {
+    box-shadow: 0 0 20px rgba(34, 211, 238, 0.3),
+                0 0 40px rgba(34, 211, 238, 0.1);
+  }
+  
+  .glow-pink {
+    box-shadow: 0 0 20px rgba(236, 72, 153, 0.3),
+                0 0 40px rgba(236, 72, 153, 0.1);
+  }
+  
+  /* 文字渐变 */
+  .text-gradient-purple {
+    @apply bg-gradient-to-r from-purple-400 via-pink-400 to-purple-400 bg-clip-text text-transparent;
+  }
+  
+  .text-gradient-cyan {
+    @apply bg-gradient-to-r from-cyan-400 via-blue-400 to-cyan-400 bg-clip-text text-transparent;
+  }
+  
+  .text-gradient-aurora {
+    @apply bg-gradient-to-r from-purple-400 via-cyan-400 to-pink-400 bg-clip-text text-transparent;
+  }
+}
+
+@layer utilities {
+  /* 边框渐变 */
+  .border-gradient {
+    position: relative;
+  }
+  
+  .border-gradient::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.5), rgba(34, 211, 238, 0.5));
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: xor;
+    -webkit-mask-composite: xor;
+    pointer-events: none;
+  }
+  
+  /* 动画延迟工具类 */
+  .animation-delay-200 { animation-delay: 200ms; }
+  .animation-delay-400 { animation-delay: 400ms; }
+  .animation-delay-600 { animation-delay: 600ms; }
+  .animation-delay-800 { animation-delay: 800ms; }
+  .animation-delay-1000 { animation-delay: 1000ms; }
+}
+
+/* Apple 风格缓动曲线 */
+:root {
+  /* Apple 标准缓动 - 丝滑 */
+  --ease-apple: cubic-bezier(0.25, 0.1, 0.25, 1);
+  /* 带回弹的缓动 - 活泼 */
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* 柔和出场 */
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  /* 强调进场 */
+  --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* 淡入动画 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Apple 风格淡入上浮 */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Apple 风格淡出下沉 */
+@keyframes slideDown {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+}
+
+/* 噪点纹理覆盖 */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.015;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  z-index: 9999;
 }
